@@ -37,20 +37,21 @@ class Doc:
     text: str
     sources: tuple[Source, ...] = field(default_factory=tuple)
     checked: date | None = None
+    program: str | None = None  # program dosyasıysa kısa adı (ör. "yapay-zeka-operatorlugu")
 
     @property
     def official(self) -> bool:
         return bool(self.sources)
 
 
-def _parse(path: Path) -> Doc:
+def _parse(path: Path, program: str | None = None) -> Doc:
     text = path.read_text(encoding="utf-8").strip()
     lines = text.splitlines()
     title = (lines[0].lstrip("# ").strip() if lines else "") or path.stem
     sources: list[Source] = []
     checked: date | None = None
     in_sources = False
-    for line in lines[1:15]:  # başlık bloğu dosyanın başındadır
+    for line in lines[1:40]:  # başlık bloğu dosyanın başındadır
         s = line.strip()
         if s.startswith("Kaynaklar:"):
             in_sources = True
@@ -69,20 +70,82 @@ def _parse(path: Path) -> Doc:
                 sources.append(Source(m.group("name").strip(), m.group("url")))
             elif s:
                 in_sources = False
-    return Doc(path.stem, title, text, tuple(sources), checked)
+    name = f"program-{path.stem}" if program else path.stem
+    return Doc(name, title, text, tuple(sources), checked, program)
 
 
 @lru_cache(maxsize=1)
 def load_docs() -> tuple[Doc, ...]:
-    return tuple(_parse(p) for p in sorted(KNOWLEDGE_DIR.glob("*.md")))
+    core = [_parse(p) for p in sorted(KNOWLEDGE_DIR.glob("*.md"))]
+    progs = [_parse(p, p.stem) for p in sorted((KNOWLEDGE_DIR / "programlar").glob("*.md"))]
+    return tuple(core + progs)
+
+
+def core_docs() -> tuple[Doc, ...]:
+    return tuple(d for d in load_docs() if not d.program)
+
+
+# Program dosyalarını seçmek için anahtar kelimeler (Türkçe karakterler sadeleştirilmiş, küçük harf)
+PROGRAM_KEYWORDS: dict[str, tuple[str, ...]] = {
+    "bilgisayar-programciligi": ("bilgisayar programci", "programcilik", "bilgisayar teknoloji"),
+    "buro-yonetimi": ("buro", "yonetici asistan", "sekreterlik"),
+    "cocuk-gelisimi": ("cocuk gelisim", "cocuk bakimi"),
+    "elektrik": ("elektrik",),
+    "elektronik-haberlesme": ("haberlesme",),
+    "elektronik-teknolojisi": ("elektronik teknoloji", "elektronik ve otomasyon"),
+    "geleneksel-el-sanatlari": ("el sanat",),
+    "grafik-tasarimi": ("grafik", "tasarim bolum"),
+    "iklimlendirme-sogutma": ("iklimlendirme", "sogutma"),
+    "insaat-teknolojisi": ("insaat",),
+    "isletme-yonetimi": ("isletme yonetimi", "yonetim ve organizasyon"),
+    "kontrol-otomasyon": ("kontrol ve otomasyon", "otomasyon teknoloji", "kontrol otomasyon"),
+    "madencilik-teknolojisi": ("maden",),
+    "makine": ("makine program", "makine bolum", "makine ve metal", "makine teknik", "makine ders"),
+    "muhasebe-vergi": ("muhasebe", "vergi uygulama"),
+    "otomotiv-teknolojisi": ("otomotiv", "motorlu arac"),
+    "pazarlama": ("pazarlama", "reklamcilik"),
+    "tekstil-teknolojisi": ("tekstil", "giyim"),
+    "turizm-otel": ("turizm", "otel", "lokanta"),
+    "yapay-zeka-operatorlugu": ("yapay zeka", "yapay zek", "yzo", "operatorlug"),
+}
+_TR = str.maketrans("çğıöşüâîûÇĞİÖŞÜÂÎÛI", "cgiosuaiucgiosuaiui")
+
+
+def normalize(text: str) -> str:
+    return text.translate(_TR).lower()
+
+
+def select_docs(message: str, history: list[dict] | None = None, max_programs: int = 3) -> tuple[Doc, ...]:
+    """Çekirdek belgeler + soruda (yoksa son mesajlarda) adı geçen programların dosyaları.
+
+    Son kullanıcı mesajında program geçmiyorsa ("peki 2. sınıfta?") son birkaç mesajdaki
+    program bağlamı kullanılır.
+    """
+    progs = {d.program: d for d in load_docs() if d.program}
+    picked: list[str] = []
+
+    def scan(text: str) -> None:
+        t = normalize(text)
+        for slug, keys in PROGRAM_KEYWORDS.items():
+            if slug in progs and slug not in picked and any(k in t for k in keys):
+                picked.append(slug)
+
+    scan(message)
+    if not picked and history:
+        for h in reversed(history[-4:]):
+            scan(str(h.get("content", ""))[:2000])
+            if picked:
+                break
+    return core_docs() + tuple(progs[s] for s in picked[:max_programs])
 
 
 def docs_by_name() -> dict[str, Doc]:
     return {d.name: d for d in load_docs()}
 
 
-def knowledge_text() -> str:
-    return "\n\n".join(f'<belge ad="{d.name}">\n{d.text}\n</belge>' for d in load_docs())
+def knowledge_text(docs: tuple[Doc, ...] | None = None) -> str:
+    docs = load_docs() if docs is None else docs
+    return "\n\n".join(f'<belge ad="{d.name}">\n{d.text}\n</belge>' for d in docs)
 
 
 def last_checked() -> date | None:

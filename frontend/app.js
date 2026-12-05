@@ -400,7 +400,7 @@
       div.innerHTML = `<div class="bubble"></div><div class="tools"><button class="tool" data-tool="copy" aria-label="Mesajı kopyala">${icon('copy')}<span class="label-txt">Kopyala</span></button></div>`;
       div.querySelector('.bubble').textContent = m.content;
     } else {
-      div.innerHTML = `<div class="av" aria-hidden="true">${icon('cap')}</div><div class="body"><div class="bubble"></div><div class="src-slot"></div><div class="tools"></div></div>`;
+      div.innerHTML = `<div class="av av-logo" aria-hidden="true"><img src="/static/myo-logo.jpg" alt=""></div><div class="body"><div class="bubble"></div><div class="src-slot"></div><div class="tools"></div></div>`;
       const bubbleEl = div.querySelector('.bubble');
       bubbleEl.innerHTML = renderMarkdown(m.content);
       markUnverified(bubbleEl, m.unverified);
@@ -605,7 +605,7 @@
 
     const aDiv = document.createElement('div');
     aDiv.className = 'msg assistant streaming';
-    aDiv.innerHTML = `<div class="av" aria-hidden="true">${icon('cap')}</div><div class="body"><div class="bubble"><span class="thinking"><span class="shimmer">Yanıt hazırlanıyor…</span></span></div></div>`;
+    aDiv.innerHTML = `<div class="av av-logo" aria-hidden="true"><img src="/static/myo-logo.jpg" alt=""></div><div class="body"><div class="bubble"><span class="thinking"><span class="shimmer">Yanıt hazırlanıyor…</span></span></div></div>`;
     const bubble = aDiv.querySelector('.bubble');
     els.msgs.appendChild(aDiv);
     scrollEnd(true);

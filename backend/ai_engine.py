@@ -9,7 +9,7 @@ from typing import Iterator
 from dotenv import load_dotenv
 from openai import OpenAI
 
-from backend.knowledge import knowledge_text
+from backend.knowledge import knowledge_text, select_docs
 
 load_dotenv()
 
@@ -37,12 +37,19 @@ def client() -> OpenAI:
     return _client
 
 
-def system_prompt() -> str:
+def system_prompt(docs=None) -> str:
     return f"""Sen Balıkesir Üniversitesi Balıkesir Meslek Yüksekokulu (BAÜN MYO) için geliştirilmiş bilgi asistanısın.
 Bugünün tarihi: {date.today().isoformat()}.
 
 AŞAĞIDAKİ BİLGİ PAKETİ TEK KAYNAĞINDIR:
-{knowledge_text()}
+{knowledge_text(docs)}
+
+Not: 20 programın ayrıntılı ders listeleri ayrı dosyalardadır ve yalnızca soruda adı geçen programın
+dosyası yukarıya eklenir. Kullanıcı bir programın derslerini soruyor ama hangi program olduğu belli
+değilse (ve yukarıda "program-..." adlı bir belge yoksa), uydurma; programın adını sor.
+Akademik takvim tarihleri (vize, final, bütünleme, ders kaydı), 2026 taban puanları ve başarı sıraları,
+katkı payı, yatay geçiş, dikey geçiş ve laboratuvar soruları için "14_akademik_takvim_taban_puan_gecisler"
+belgesine bak; program dosyasında yazmıyorsa bu belgedeki tabloyu kullan.
 
 KURALLAR
 1. Okulla ilgili her soruyu yalnızca bilgi paketine dayanarak yanıtla. Paket dışında isim, unvan, tarih, ücret veya telefon uydurma.
@@ -144,7 +151,7 @@ def _defuse(text: str) -> str:
 
 
 def _messages(message: str, history: list[dict]) -> list[dict]:
-    msgs = [{"role": "system", "content": system_prompt()}]
+    msgs = [{"role": "system", "content": system_prompt(select_docs(message, history))}]
     for h in history[-MAX_HISTORY:]:
         role = h.get("role")
         content = _defuse(str(h.get("content", ""))[:4000])

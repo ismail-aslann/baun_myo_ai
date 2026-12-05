@@ -177,7 +177,8 @@ async def validation_error(request: Request, exc: RequestValidationError):
 
 @app.get("/")
 async def index():
-    return FileResponse(FRONTEND / "index.html")
+    # Ana sayfa her açılışta sunucuya sorulur; güncelleme sonrası eski tasarım önbellekten gelmez.
+    return FileResponse(FRONTEND / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/api/health")

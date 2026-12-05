@@ -4,8 +4,9 @@ Kaynaklar:
 - Belge Talepleri: https://balikesirmyo.balikesir.edu.tr/belge-talepleri
 - Sınavlar: https://balikesirmyo.balikesir.edu.tr/sinavlar
 - Sık Sorulan Sorular: https://balikesirmyo.balikesir.edu.tr/sik-sorulan-sorular
+- ÖİDB Sık Sorulan Sorular: https://oidb.balikesir.edu.tr/sss
 - Öğrenci: https://balikesirmyo.balikesir.edu.tr/ogrenci
-Son kontrol: 2026-11-23
+Son kontrol: 2026-12-05
 
 ## Belge alma (öğrenci belgesi, transkript)
 - Öğrenci Belgesi ve Transkript e-Devlet'ten e-Devlet şifresiyle alınabilir.
@@ -26,18 +27,20 @@ Son kontrol: 2026-11-23
 - Tam metin: https://balikesirmyo.balikesir.edu.tr/sinavlar
 - Ara sınav takvimi ve mazeret sınavı listeleri okulun duyurular sayfasında yayımlanır: https://balikesirmyo.balikesir.edu.tr/duyurular
 
-## Sık Sorulan Sorular (PDF'ler)
-- Yeni Kayıt ve Kayıt Dondurma: https://baunwebapi.balikesir.edu.tr/uploads/1735645989986.pdf
-- Katkı Payı ve Öğrenim Ücretleri: https://baunwebapi.balikesir.edu.tr/uploads/1735646108320.pdf
-- Ders Kayıt ve Yaz Okulu: https://baunwebapi.balikesir.edu.tr/uploads/1735646194839.pdf
-- Yatay Geçiş: https://baunwebapi.balikesir.edu.tr/uploads/1735646588407.pdf
+## Sık Sorulan Sorular (ÖİDB, güncel PDF'ler)
+ÖİDB SSS sayfası: https://oidb.balikesir.edu.tr/sss
+- Yeni Kayıt ve Kayıt Dondurma: https://baunwebapi.balikesir.edu.tr/uploads/1763036685537.pdf
+- Katkı Payı ve Öğrenim Ücretleri: https://baunwebapi.balikesir.edu.tr/uploads/1763722674833.pdf
+- Ders Kayıt ve Yaz Okulu: https://baunwebapi.balikesir.edu.tr/uploads/1763035769622.pdf
+- Özel Öğrenci: https://baunwebapi.balikesir.edu.tr/uploads/1763033308347.pdf
+- Yatay Geçiş: https://baunwebapi.balikesir.edu.tr/uploads/1763380054742.pdf
 - Transkript ve Belgeler: https://baunwebapi.balikesir.edu.tr/uploads/1735646695646.pdf
 - YÖKSİS: https://baunwebapi.balikesir.edu.tr/uploads/1735646792451.pdf
 - Askerlik İşlemleri: https://baunwebapi.balikesir.edu.tr/uploads/1735646859551.pdf
 - Dikey Geçiş (DGS): https://baunwebapi.balikesir.edu.tr/uploads/1735646925267.pdf
 - Lisans Tamamlama: https://baunwebapi.balikesir.edu.tr/uploads/1735647034571.pdf
-- Diploma ve Mezuniyet İşlemleri: https://baunwebapi.balikesir.edu.tr/uploads/1735647113069.pdf
-Bu konularda ayrıntı (tarih, ücret, şart) bilgi paketinde yoksa kullanıcıyı ilgili PDF'e yönlendir; tahmin yürütme.
+- Diploma ve Mezuniyet İşlemleri: https://baunwebapi.balikesir.edu.tr/uploads/1763033142996.pdf
+Devam, sınav, bütünleme, tek ders, harf notu, kayıt dondurma, ders yükü ve mezuniyet kuralları yönetmelik dosyasında özetlenmiştir; önce oradaki bilgiyi ver, gerekirse bu PDF'lere yönlendir.
 
 ## Öğrenci için faydalı bağlantılar
 - OBS (Öğrenci Bilgi Sistemi): https://obs.balikesir.edu.tr/
