@@ -1,6 +1,10 @@
 # Staj ve İşletmede Mesleki Eğitim (3+1)
 
-Kaynak: https://balikesirmyo.balikesir.edu.tr/isletmede-mesleki-egitim, /staj-islemleri, /genel-bilgiler ve Bilgisayar Teknolojileri Bölümü duyurusu (26 Mayıs 2026)
+Kaynaklar:
+- İşletmede Mesleki Eğitim: https://balikesirmyo.balikesir.edu.tr/isletmede-mesleki-egitim
+- Staj İşlemleri: https://balikesirmyo.balikesir.edu.tr/staj-islemleri
+- Bilgisayar Programcılığı 3+1 duyurusu: https://balikesirmyo-bil.balikesir.edu.tr/duyurular/31-egitim-modeline-gecis-hakkinda-202605262029
+Son kontrol: 2026-11-23
 
 ## 3+1 modeli nedir?
 - Öğrenciler ilk 3 dönem okulda teorik ve uygulamalı derslerini alır, 4. (son) dönemi bir işletmede geçirir.

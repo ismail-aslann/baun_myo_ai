@@ -1,6 +1,10 @@
 # Genel Bilgiler, Tarihçe, Misyon ve Vizyon
 
-Kaynak: https://balikesirmyo.balikesir.edu.tr/genel-bilgiler, /tarihce, /misyon--vizyon (Kasım 2026'da kontrol edildi)
+Kaynaklar:
+- Genel Bilgiler: https://balikesirmyo.balikesir.edu.tr/genel-bilgiler
+- Tarihçe: https://balikesirmyo.balikesir.edu.tr/tarihce
+- Misyon - Vizyon: https://balikesirmyo.balikesir.edu.tr/misyon--vizyon
+Son kontrol: 2026-11-23
 
 ## Okul
 - Tam adı: Balıkesir Üniversitesi Balıkesir Meslek Yüksekokulu (kısaca Balıkesir MYO, BAÜN MYO)

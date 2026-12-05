@@ -1,6 +1,8 @@
 # İdari Kadro
 
-Kaynak: https://balikesirmyo.balikesir.edu.tr/idari-kadro (Kasım 2026'da kontrol edildi)
+Kaynaklar:
+- İdari Kadro: https://balikesirmyo.balikesir.edu.tr/idari-kadro
+Son kontrol: 2026-11-23
 Telefon: 0266 612 12 09 santrali, ardından dahili numara.
 
 - Davut KESGİN, Yüksekokul Sekreteri (221010), kesgin@balikesir.edu.tr

@@ -28,17 +28,29 @@ DEMO = """Tabii! **Balıkesir MYO yönetimi** şöyle:
 
 <img src=x onerror="alert('xss')"> bu satırdaki HTML temizlenmeli.
 
-Kaynak: https://balikesirmyo.balikesir.edu.tr/yonetim
+Ayrıca bkz: https://balikesirmyo.balikesir.edu.tr/uydurma-sayfa
+
+Örnek kod:
+
+```python
+def selam(ad):
+    return f"Merhaba {ad}!"  # yorum
+```
+
+[[KAYNAKLAR: 02_yonetim, 08_iletisim]]
 """
 
 
 def fake_stream(message, history):
-    for i in range(0, len(DEMO), 12):
-        time.sleep(0.03)
-        yield DEMO[i:i + 12]
+    # Güvenlik testleri için: "ECHO:" ile başlayan mesaj, olduğu gibi "model cevabı" olarak döner
+    # (zararlı içerik üreten bir modeli taklit eder).
+    text = message[5:] if message.startswith("ECHO:") else DEMO
+    for i in range(0, len(text), 12):
+        time.sleep(0.01)
+        yield text[i:i + 12]
 
 
 ai_engine.stream_ai_response = fake_stream
 
 if __name__ == "__main__":
-    uvicorn.run(main.app, host="127.0.0.1", port=8765)
+    uvicorn.run(main.app, host="127.0.0.1", port=8765, proxy_headers=False)

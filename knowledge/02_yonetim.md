@@ -1,6 +1,10 @@
 # Yönetim ve Kurullar
 
-Kaynak: https://balikesirmyo.balikesir.edu.tr/yonetim, /yuksekokul-yonetim-kurulu, /balikesir-myo-ogrenci-temsilcisi (Kasım 2026'da kontrol edildi)
+Kaynaklar:
+- Yönetim: https://balikesirmyo.balikesir.edu.tr/yonetim
+- Yüksekokul Yönetim Kurulu: https://balikesirmyo.balikesir.edu.tr/yuksekokul-yonetim-kurulu
+- Öğrenci Temsilcisi: https://balikesirmyo.balikesir.edu.tr/balikesir-myo-ogrenci-temsilcisi
+Son kontrol: 2026-11-23
 Santral: 0266 612 12 09, ardından dahili numara.
 
 ## Yönetim

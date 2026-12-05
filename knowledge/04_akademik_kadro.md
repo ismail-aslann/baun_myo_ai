@@ -1,6 +1,8 @@
 # Akademik Kadro
 
-Kaynak: https://balikesirmyo.balikesir.edu.tr/akademik-kadro (Kasım 2026'da kontrol edildi)
+Kaynaklar:
+- Akademik Kadro: https://balikesirmyo.balikesir.edu.tr/akademik-kadro
+Son kontrol: 2026-11-23
 Telefon: 0266 612 12 09 santrali, ardından dahili numara. Yönetimdekiler için yönetim dosyasına da bakın.
 
 Unvan güncellemeleri:

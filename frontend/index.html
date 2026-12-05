@@ -2,41 +2,37 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)">
   <meta name="description" content="Balıkesir Üniversitesi Balıkesir Meslek Yüksekokulu için yapay zekâ destekli bilgi asistanı.">
   <title>BAÜN MYO Asistan</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232557e6'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='7' fill='url(%23g)'/%3E%3Cpath d='M4 10l8-4 8 4-8 4z' fill='none' stroke='white' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M7 12v4c2.5 2 7.5 2 10 0v-4' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css?v=3.2">
-  <script>
-    try {
-      const t = localStorage.getItem('baun_theme'); if (t) document.documentElement.dataset.theme = t;
-      if (localStorage.getItem('baun_sb') === 'collapsed') document.documentElement.classList.add('sb-collapsed');
-    } catch (e) {}
-  </script>
+  <link rel="stylesheet" href="/static/style.css?v=5.1">
+  <script src="/static/boot.js?v=5.1"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2557e6"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
-    </defs>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 4v16" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-thumb-up" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h6a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-thumb-down" viewBox="0 0 24 24"><path d="M17 13V4h3v9zM17 13l-4 7a2 2 0 0 1-3-2l1-4H5a2 2 0 0 1-2-2.3l1.2-6A2 2 0 0 1 6.2 4H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" fill="currentColor"/></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
@@ -46,14 +42,23 @@
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-5 4V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   </svg>
+
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <a class="skip" href="#input">Mesaj kutusuna geç</a>
 
   <div class="shell">
     <aside class="sidebar" id="sidebar" aria-label="Sohbet geçmişi">
       <div class="sb-head">
         <a class="brand" href="/" aria-label="BAÜN MYO Asistan ana sayfa">
-          <span class="logo"><svg><use href="#i-cap"/></svg></span>
-          <span class="brand-text"><strong>BAÜN MYO</strong><small>Asistan</small></span>
+          <span class="logo" aria-hidden="true"><svg><use href="#i-cap"/></svg></span>
+          <span class="brand-text"><strong>BAÜN MYO Asistan</strong><small>Balıkesir Meslek Yüksekokulu</small></span>
         </a>
         <button class="icon-btn" id="collapse-btn" aria-label="Kenar çubuğunu kapat" title="Kenar çubuğunu kapat"><svg><use href="#i-panel"/></svg></button>
       </div>
@@ -65,31 +70,64 @@
         <input type="search" id="search" placeholder="Sohbetlerde ara" autocomplete="off" aria-label="Sohbetlerde ara">
       </label>
 
-      <nav class="history" id="history"></nav>
+      <nav class="history" id="history" aria-label="Geçmiş sohbetler"></nav>
 
       <div class="sb-foot">
         <button id="clear-btn" class="btn-ghost"><svg><use href="#i-trash"/></svg><span>Tüm geçmişi sil</span></button>
-        <div class="credit">
-          <span class="credit-badge"><svg><use href="#i-sparkle"/></svg> YZO Öğrenci Projesi</span>
-          <p>Balıkesir MYO Yapay Zekâ Operatörlüğü öğrencileri geliştirdi. Resmi bir okul hizmeti değildir.</p>
-        </div>
       </div>
     </aside>
     <div class="backdrop" id="backdrop" hidden></div>
 
     <main class="main empty" id="main">
-      <div class="aurora" aria-hidden="true"></div>
 
       <header class="topbar">
         <button class="icon-btn" id="open-sidebar" aria-label="Kenar çubuğunu aç" title="Kenar çubuğunu aç"><svg><use href="#i-panel"/></svg></button>
         <div class="tb-title" id="chat-title">BAÜN MYO Asistan</div>
-        <span class="pill" id="status"><i class="dot"></i><span id="status-text">Bağlanıyor…</span></span>
-        <button class="icon-btn" id="theme-btn" aria-label="Temayı değiştir" title="Temayı değiştir"><svg><use href="#i-moon"/></svg></button>
+        <div class="status-group">
+          <span class="pill" id="status" title="Asistanın sunucu ve yapay zekâ bağlantısı"><i class="dot"></i><span class="pill-label">Asistan:</span> <span id="status-text">Bağlanıyor…</span></span>
+          <span class="pill data-pill" id="data-status" title="Okul bilgilerinin resmî siteden en son kontrol edildiği tarih"><svg><use href="#i-calendar"/></svg><span class="pill-label">Bilgiler:</span> <span id="data-text">…</span></span>
+        </div>
+        <div class="menu-wrap">
+          <button class="icon-btn" id="settings-btn" aria-label="Ayarlar" title="Ayarlar" aria-haspopup="true" aria-expanded="false" aria-controls="settings"><svg><use href="#i-gear"/></svg></button>
+          <div class="menu" id="settings" role="dialog" aria-label="Ayarlar" hidden>
+            <div class="menu-sec">
+              <div class="menu-label" id="theme-label">Tema</div>
+              <div class="seg" role="radiogroup" aria-labelledby="theme-label" id="theme-seg">
+                <button role="radio" data-theme-opt="light">Açık</button>
+                <button role="radio" data-theme-opt="dark">Koyu</button>
+                <button role="radio" data-theme-opt="system">Sistem</button>
+              </div>
+            </div>
+            <div class="menu-sec">
+              <div class="menu-label" id="font-label">Yazı boyutu</div>
+              <div class="seg" role="radiogroup" aria-labelledby="font-label" id="font-seg">
+                <button role="radio" data-font-opt="sm" aria-label="Küçük"><span style="font-size:12px">A</span></button>
+                <button role="radio" data-font-opt="md" aria-label="Normal"><span style="font-size:15px">A</span></button>
+                <button role="radio" data-font-opt="lg" aria-label="Büyük"><span style="font-size:18px">A</span></button>
+              </div>
+            </div>
+            <div class="menu-sec">
+              <div class="menu-label" id="fx-label">Arka plan animasyonu</div>
+              <div class="seg" role="radiogroup" aria-labelledby="fx-label" id="fx-seg">
+                <button role="radio" data-fx-opt="on">Açık</button>
+                <button role="radio" data-fx-opt="off">Kapalı</button>
+              </div>
+            </div>
+            <div class="menu-sec">
+              <div class="menu-label">Sohbeti dışa aktar</div>
+              <div class="menu-row">
+                <button class="menu-btn" data-export="md"><svg><use href="#i-download"/></svg>Markdown (.md)</button>
+                <button class="menu-btn" data-export="txt"><svg><use href="#i-download"/></svg>Metin (.txt)</button>
+              </div>
+              <p class="menu-note" id="export-note">Dışa aktarmak için önce bir sohbet aç.</p>
+            </div>
+          </div>
+        </div>
       </header>
 
       <section class="scroller" id="scroller">
         <div class="welcome" id="welcome">
-          <span class="eyebrow"><svg><use href="#i-sparkle"/></svg> Resmi siteden derlenen bilgilerle</span>
+          <span class="eyebrow"><b class="ai-chip">AI</b><span id="eyebrow-text">Okulun resmî sitesinden derlenen bilgilerle</span></span>
           <h1><span class="grad">Merhaba!</span> Balıkesir MYO hakkında<br>ne öğrenmek istersin?</h1>
           <p>Bölümler, kadro, 3+1 ve staj, belge işlemleri, sınav kuralları ve iletişim bilgileri için sor.</p>
         </div>
@@ -109,22 +147,39 @@
           </div>
         </form>
 
-        <div class="chips" id="chips">
-          <button class="chip" data-q="Balıkesir MYO'da hangi programlar var?"><svg><use href="#i-layers"/></svg>Programlar</button>
-          <button class="chip" data-q="3+1 eğitim modeli nedir, hangi programlarda uygulanıyor?"><svg><use href="#i-brief"/></svg>3+1 ve staj</button>
-          <button class="chip" data-q="Okulun yönetimi kimlerden oluşuyor?"><svg><use href="#i-users"/></svg>Yönetim</button>
-          <button class="chip" data-q="Transkript ve öğrenci belgesini nasıl alırım?"><svg><use href="#i-doc"/></svg>Belge işlemleri</button>
-          <button class="chip" data-q="Sınavlarda uyulması gereken kurallar neler?"><svg><use href="#i-clip"/></svg>Sınav kuralları</button>
-          <button class="chip" data-q="Okulun telefon, e-posta ve adres bilgileri neler?"><svg><use href="#i-phone"/></svg>İletişim</button>
+        <div class="starter" id="starter">
+          <div class="chips" id="chips" aria-label="Konular">
+            <button class="chip" data-q="Balıkesir MYO'da hangi programlar var?"><svg><use href="#i-layers"/></svg>Programlar</button>
+            <button class="chip" data-q="3+1 eğitim modeli nedir, hangi programlarda uygulanıyor?"><svg><use href="#i-brief"/></svg>3+1 ve staj</button>
+            <button class="chip" data-q="Okulun yönetimi kimlerden oluşuyor?"><svg><use href="#i-users"/></svg>Yönetim</button>
+            <button class="chip" data-q="Transkript ve öğrenci belgesini nasıl alırım?"><svg><use href="#i-doc"/></svg>Belge işlemleri</button>
+            <button class="chip" data-q="Sınavlarda uyulması gereken kurallar neler?"><svg><use href="#i-clip"/></svg>Sınav kuralları</button>
+            <button class="chip" data-q="Okulun telefon, e-posta ve adres bilgileri neler?"><svg><use href="#i-phone"/></svg>İletişim</button>
+          </div>
+
+          <section class="popular" aria-labelledby="popular-title">
+            <h2 id="popular-title">Sık sorulanlar</h2>
+            <div class="popular-grid" id="popular">
+              <button class="pq" data-q="3+1 eğitim modeli nasıl işliyor?"><span><small>Staj</small>3+1 eğitim modeli nasıl işliyor?</span><svg><use href="#i-arrow"/></svg></button>
+              <button class="pq" data-q="Staj için hangi belgeleri doldurmam gerekiyor?"><span><small>Staj</small>Staj için hangi belgeleri doldurmam gerekiyor?</span><svg><use href="#i-arrow"/></svg></button>
+              <button class="pq" data-q="Öğrenci belgesini nereden alabilirim?"><span><small>Belge</small>Öğrenci belgesini nereden alabilirim?</span><svg><use href="#i-arrow"/></svg></button>
+              <button class="pq" data-q="Sınava geç kalırsam ne olur?"><span><small>Sınav</small>Sınava geç kalırsam ne olur?</span><svg><use href="#i-arrow"/></svg></button>
+              <button class="pq" data-q="MYO yönetimine nasıl ulaşabilirim?"><span><small>İletişim</small>MYO yönetimine nasıl ulaşabilirim?</span><svg><use href="#i-arrow"/></svg></button>
+              <button class="pq" data-q="Yapay Zekâ Operatörlüğü programı ne zaman açıldı?"><span><small>Program</small>Yapay Zekâ Operatörlüğü programı ne zaman açıldı?</span><svg><use href="#i-arrow"/></svg></button>
+            </div>
+          </section>
         </div>
 
-        <p class="hint">Yapay zekâ hata yapabilir. Önemli bilgileri <a href="https://balikesirmyo.balikesir.edu.tr/" target="_blank" rel="noopener">okulun resmi sitesinden</a> doğrulayın.</p>
+        <p class="hint"><span class="hint-proj">BAÜN MYO YZO öğrenci projesidir, resmî okul hizmeti değildir.</span> Yapay zekâ hata yapabilir; önemli bilgileri <a href="https://balikesirmyo.balikesir.edu.tr/" target="_blank" rel="noopener">resmî siteden</a> doğrulayın.</p>
       </footer>
     </main>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
-  <script src="/static/app.js?v=3.2"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.4.18/purify.min.js" integrity="sha384-lkArbWjiZKuE+bzKbj1vOEF7DKYBDNvgwZMCt5OH8bdRB92zpzyNska9Q/XKPHQD" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="/static/app.js?v=5.4"></script>
+  <script src="/static/bg3d.js?v=5.2"></script>
 </body>
 </html>

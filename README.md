@@ -25,12 +25,26 @@ OPENROUTER_API_KEY=sk-or-...
 Çalıştırma:
 
 ```bash
-uvicorn main:app --reload
+uvicorn main:app --reload --no-proxy-headers
 ```
 
 Tarayıcıda http://127.0.0.1:8000 adresini açın.
 
 > **Anahtarları asla koda veya repoya yazmayın.** `.env` dosyası `.gitignore` içindedir.
+
+## Güvenlik
+
+- **Bağlantı ve kaynaklar:** Kaynak kartları yalnızca `knowledge/` dosyalarındaki bağlantılardan üretilir. Model cevabında bilgi paketindeki alan adları dışına giden, `https` olmayan ya da pakette geçmeyen bağlantılar tıklanamaz hale getirilir ve "doğrulanmamış" olarak işaretlenir.
+- **Kaynak etiketi:** Kullanıcının yazdığı `[[KAYNAKLAR: ...]]` etiketi modele gitmeden önce bozulur.
+- **Model çıktısı:** Model çıktısı DOMPurify ile temizlenir. Ayrıca sıkı bir CSP satır içi betikleri engeller; CDN dosyaları SRI ile doğrulanır.
+- **İstek sınırları:** Gövde en fazla 512 KB olabilir. Geçmiş en fazla 60 mesaj alır, her mesaj en fazla 8000 karakter olabilir ve yalnızca `user`/`assistant` rolleri kabul edilir. Tek bir cevap en fazla `MAX_TOKENS` (1500) uzunluğunda olabilir.
+- **Hız sınırları:** Sohbet IP başına dakikada 15 istekle sınırlıdır. Geri bildirim IP başına 30 ve genel olarak 120 istek/dakika ile sınırlıdır. Geri bildirim dosyası en fazla 5 MB olabilir.
+- **Kapalı sayfalar:** `/docs`, `/redoc` ve `/openapi.json` kapalıdır. Hatalarda iç ayrıntı gösterilmez.
+- **Render ayarı:** Render'da `TRUST_PROXY=1` kullanılır; uvicorn `--no-proxy-headers` ile çalışır ve gerçek istemci IP'si `X-Forwarded-For` listesinin son değerinden alınır.
+- **Geri bildirim ve kişisel veri:** Geri bildirim kaydı (`data/feedback.jsonl`) IP tutmaz, ancak kullanıcının sorusunu saklar.
+- **Bilinen risk:** Eski API anahtarları bu reponun git geçmişinde duruyor. İptal edilmeleri gerekir.
+
+Testler: `python -m pytest -q tests`
 
 ## Bilgi paketini güncellemek
 

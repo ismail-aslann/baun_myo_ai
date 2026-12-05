@@ -1,6 +1,8 @@
 # İletişim
 
-Kaynak: https://balikesirmyo.balikesir.edu.tr/iletisim (Kasım 2026'da kontrol edildi)
+Kaynaklar:
+- İletişim: https://balikesirmyo.balikesir.edu.tr/iletisim
+Son kontrol: 2026-11-23
 
 - Adres: Balıkesir Üniversitesi Balıkesir Meslek Yüksekokulu, Çağış Yerleşkesi, 10145 Altıeylül / Balıkesir
 - Telefon: 0266 612 12 09 veya 0266 612 11 64

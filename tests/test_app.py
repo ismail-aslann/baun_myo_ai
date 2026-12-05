@@ -60,7 +60,7 @@ def test_chat_stream(client, monkeypatch):
     r = client.post("/api/chat", json={"message": "merhaba", "history": []})
     ev = _events(r.text)
     assert ev[-1] == "[DONE]"
-    assert "".join(e["t"] for e in ev if isinstance(e, dict)) == "Merhaba dostum!"
+    assert "".join(e.get("t", "") for e in ev if isinstance(e, dict)) == "Merhaba dostum!"
 
 
 def test_chat_stream_missing_key(client, monkeypatch):
@@ -90,7 +90,7 @@ def test_history_sanitized():
 def test_legacy_chat(client, monkeypatch):
     monkeypatch.setattr(ai_engine, "get_ai_response", lambda m, h: "ok")
     r = client.post("/chat", json={"message": "x", "history": []})
-    assert r.json() == {"response": "ok"}
+    assert r.json() == {"response": "ok", "sources": [], "unverified": []}
 
 
 def test_blank_message_rejected(client):
@@ -121,3 +121,94 @@ def test_stream_error_midway(client, monkeypatch):
     main._hits.clear()
     ev = _events(client.post("/api/chat", json={"message": "a"}).text)
     assert ev[0] == {"t": "yarım"} and "error" in ev[1] and ev[-1] == "[DONE]"
+
+
+# ---------- kaynak sistemi ----------
+from backend.knowledge import docs_by_name, last_checked, sources_for  # noqa: E402
+
+
+def test_every_official_doc_has_sources_and_date():
+    for d in docs_by_name().values():
+        assert d.checked is not None, d.name
+        if d.name != "09_ozel_yanitlar":
+            assert d.sources, d.name
+            assert all(s.url.startswith("https://") for s in d.sources)
+    assert docs_by_name()["09_ozel_yanitlar"].official is False
+    assert last_checked() is not None
+
+
+def test_sources_for_ignores_unknown_and_duplicates():
+    out = sources_for(["02_yonetim", "uydurma_belge", "02_yonetim", " 08_iletisim "])
+    assert [s["doc"] for s in out] == ["02_yonetim", "08_iletisim"]
+    assert out[0]["links"][0]["url"] == "https://balikesirmyo.balikesir.edu.tr/yonetim"
+
+
+@pytest.mark.parametrize("chunks", [
+    ["Merhaba.\n\n[[KAYNAKLAR: 02_yonetim]]"],
+    ["Merhaba.\n\n[", "[KAYNAK", "LAR: 02_yo", "netim]]"],
+    ["Merh", "aba.\n\n", "[[", "KAYNAKLAR:", " 02_yonetim ]]\n"],
+])
+def test_tag_filter_split_across_chunks(chunks):
+    f = ai_engine.SourceTagFilter()
+    visible = "".join(f.feed(c) for c in chunks) + f.finish()
+    assert visible.strip() == "Merhaba."
+    assert f.names == ["02_yonetim"]
+
+
+def test_tag_filter_no_tag_and_dash():
+    f = ai_engine.SourceTagFilter()
+    assert f.feed("a [b] c") + f.finish() == "a [b] c"
+    assert f.names == []
+    f = ai_engine.SourceTagFilter()
+    assert (f.feed("Selam! [[KAYNAKLAR: -]]") + f.finish()).strip() == "Selam!"
+    assert f.names == []
+
+
+def test_tag_filter_keeps_non_tag_brackets():
+    f = ai_engine.SourceTagFilter()
+    assert f.feed("liste [[1, 2]] bitti") + f.finish() == "liste [[1, 2]] bitti"
+
+
+def test_chat_stream_emits_sources(client, monkeypatch):
+    def fake(m, h):
+        yield "Müdür Doç. Dr. Fatmagül TOLUN."
+        yield "\n[[KAYNAKLAR: 02_yonetim, yok_boyle]]"
+
+    monkeypatch.setattr(ai_engine, "stream_ai_response", fake)
+    ev = _events(client.post("/api/chat", json={"message": "müdür"}).text)
+    text = "".join(e.get("t", "") for e in ev if isinstance(e, dict))
+    assert "KAYNAKLAR" not in text and "TOLUN" in text
+    src = next(e for e in ev if isinstance(e, dict) and "sources" in e)
+    assert [s["doc"] for s in src["sources"]] == ["02_yonetim"] and src["grounded"] is True
+
+
+def test_chat_stream_no_sources_on_error(client, monkeypatch):
+    def boom(m, h):
+        raise RuntimeError("x")
+        yield ""
+
+    monkeypatch.setattr(ai_engine, "stream_ai_response", boom)
+    ev = _events(client.post("/api/chat", json={"message": "a"}).text)
+    assert not any(isinstance(e, dict) and "sources" in e for e in ev)
+
+
+def test_health_has_knowledge_date(client):
+    assert client.get("/api/health").json()["knowledge_checked"] == "2026-11-23"
+
+
+def test_feedback(client, monkeypatch, tmp_path):
+    f = tmp_path / "fb.jsonl"
+    monkeypatch.setattr(main, "FEEDBACK_FILE", f)
+    r = client.post("/api/feedback", json={"rating": "up", "question": "q", "answer": "a"})
+    assert r.json() == {"ok": True}
+    assert json.loads(f.read_text(encoding="utf-8"))["rating"] == "up"
+    assert client.post("/api/feedback", json={"rating": "meh"}).status_code == 422
+
+
+def test_feedback_does_not_use_chat_quota(client, monkeypatch, tmp_path):
+    monkeypatch.setattr(main, "FEEDBACK_FILE", tmp_path / "fb.jsonl")
+    monkeypatch.setattr(main, "RATE_LIMIT", 2)
+    monkeypatch.setattr(ai_engine, "stream_ai_response", lambda m, h: iter(["ok"]))
+    for _ in range(5):
+        client.post("/api/feedback", json={"rating": "down"})
+    assert client.post("/api/chat", json={"message": "a"}).status_code == 200

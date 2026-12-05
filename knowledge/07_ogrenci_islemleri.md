@@ -1,6 +1,11 @@
 # Öğrenci İşlemleri, Belgeler ve Sınav Kuralları
 
-Kaynak: https://balikesirmyo.balikesir.edu.tr/ogrenci, /belge-talepleri, /sinavlar, /sik-sorulan-sorular (Kasım 2026'da kontrol edildi)
+Kaynaklar:
+- Belge Talepleri: https://balikesirmyo.balikesir.edu.tr/belge-talepleri
+- Sınavlar: https://balikesirmyo.balikesir.edu.tr/sinavlar
+- Sık Sorulan Sorular: https://balikesirmyo.balikesir.edu.tr/sik-sorulan-sorular
+- Öğrenci: https://balikesirmyo.balikesir.edu.tr/ogrenci
+Son kontrol: 2026-11-23
 
 ## Belge alma (öğrenci belgesi, transkript)
 - Öğrenci Belgesi ve Transkript e-Devlet'ten e-Devlet şifresiyle alınabilir.

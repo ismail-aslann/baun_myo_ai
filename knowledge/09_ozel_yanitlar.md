@@ -1,5 +1,7 @@
 # Özel Yanıtlar
 
+Kaynaklar: yok (proje ekibinin içeriği)
+Son kontrol: 2026-11-23
 Bu dosya, proje ekibinin (Yapay Zekâ Operatörlüğü öğrencileri) belirlediği hazır yanıtları içerir. Resmi siteden gelmez.
 
 ## Ali Erfidan kimdir?

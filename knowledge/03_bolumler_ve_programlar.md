@@ -1,6 +1,9 @@
 # Bölümler ve Programlar
 
-Kaynak: https://balikesirmyo.balikesir.edu.tr/bolumler ve Balıkesir Üniversitesi Bologna Bilgi Paketi (Kasım 2026'da kontrol edildi)
+Kaynaklar:
+- Bölümler: https://balikesirmyo.balikesir.edu.tr/bolumler
+- Ders Bilgi Paketi (Bologna): https://obs.balikesir.edu.tr/oibs/bologna/index.aspx
+Son kontrol: 2026-11-23
 Okulda 16 bölüm ve 20 program vardır. Bazı programların ikinci öğretimi (İ.Ö., gece) de bulunur.
 
 ## Bölümler (16) ve web siteleri
