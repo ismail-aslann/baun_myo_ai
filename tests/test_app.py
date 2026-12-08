@@ -11,6 +11,7 @@ from backend.knowledge import load_docs, knowledge_text
 @pytest.fixture
 def client():
     main._hits.clear()
+    main._daily.clear()
     return TestClient(main.app)
 
 
@@ -212,3 +213,28 @@ def test_feedback_does_not_use_chat_quota(client, monkeypatch, tmp_path):
     for _ in range(5):
         client.post("/api/feedback", json={"rating": "down"})
     assert client.post("/api/chat", json={"message": "a"}).status_code == 200
+
+
+def test_global_chat_limit_across_ips(client, monkeypatch):
+    monkeypatch.setattr(ai_engine, "stream_ai_response", lambda m, h: iter(["ok"]))
+    monkeypatch.setattr(main, "CHAT_GLOBAL_PER_MIN", 2)
+    main._hits.clear()
+    codes = [client.post("/api/chat", json={"message": "a"}).status_code for _ in range(3)]
+    assert codes == [200, 200, 429]
+    main._hits.clear()
+
+
+def test_daily_limits(client, monkeypatch):
+    monkeypatch.setattr(ai_engine, "stream_ai_response", lambda m, h: iter(["ok"]))
+    monkeypatch.setattr(main, "CHAT_IP_DAILY_LIMIT", 2)
+    main._hits.clear(); main._daily.clear()
+    codes = [client.post("/api/chat", json={"message": "a"}).status_code for _ in range(3)]
+    assert codes == [200, 200, 429]
+    r = client.post("/api/chat", json={"message": "a"})
+    assert "Günlük" in r.json()["detail"]
+    monkeypatch.setattr(main, "CHAT_IP_DAILY_LIMIT", 100)
+    monkeypatch.setattr(main, "CHAT_DAILY_LIMIT", 2)
+    main._hits.clear(); main._daily.clear()
+    codes = [client.post("/api/chat", json={"message": "a"}).status_code for _ in range(3)]
+    assert codes == [200, 200, 429]
+    main._hits.clear(); main._daily.clear()

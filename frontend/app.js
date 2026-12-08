@@ -631,7 +631,12 @@
         body: JSON.stringify({ message: text, history }),
         signal: controller.signal,
       });
-      if (res.status === 429) throw new Error('Çok hızlı soru gönderdin. Lütfen bir dakika bekleyip tekrar dene.');
+      if (res.status === 429) {
+        const d = await res.json().catch(() => ({}));
+        throw new Error(typeof d.detail === 'string' && d.detail.startsWith('Günlük')
+          ? 'Bugünlük soru sınırına ulaşıldı. Yarın tekrar dene.'
+          : 'Çok fazla soru gönderildi. Lütfen bir dakika bekleyip tekrar dene.');
+      }
       if (res.status === 422) throw new Error('Mesaj işlenemedi. Lütfen daha kısa bir mesajla tekrar dene.');
       if (!res.ok || !res.body) throw new Error('Asistana şu an ulaşılamıyor. Biraz sonra tekrar dene.');
 

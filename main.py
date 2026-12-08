@@ -28,6 +28,10 @@ FEEDBACK_MAX_BYTES = int(os.getenv("FEEDBACK_MAX_BYTES", str(5 * 1024 * 1024)))
 # Tek isteğin gövde sınırı: 60 geçmiş mesajı × 4000 karakter rahatça sığar, dev gövdeler reddedilir.
 MAX_BODY_BYTES = int(os.getenv("MAX_BODY_BYTES", str(512 * 1024)))
 FEEDBACK_GLOBAL_PER_MIN = int(os.getenv("FEEDBACK_GLOBAL_PER_MIN", "120"))
+# Herkese açık link için maliyet koruması: tüm site toplamı ve günlük üst sınırlar
+CHAT_GLOBAL_PER_MIN = int(os.getenv("CHAT_GLOBAL_PER_MIN", "60"))
+CHAT_DAILY_LIMIT = int(os.getenv("CHAT_DAILY_LIMIT", "2000"))
+CHAT_IP_DAILY_LIMIT = int(os.getenv("CHAT_IP_DAILY_LIMIT", "200"))
 
 app = FastAPI(title="BAÜN MYO Asistan", docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -153,6 +157,10 @@ def check_rate_limit(request: Request, bucket: str = "chat", limit: int | None =
         if fwd:
             ip = fwd[-1]
     _take(f"{bucket}:{ip}", RATE_LIMIT if limit is None else limit)
+    if bucket == "chat":
+        _take("chat:*", CHAT_GLOBAL_PER_MIN)
+        _take_daily(f"ip:{ip}", CHAT_IP_DAILY_LIMIT)
+        _take_daily("*", CHAT_DAILY_LIMIT)
 
 
 def _take(key: str, limit: int) -> None:
@@ -167,6 +175,25 @@ def _take(key: str, limit: int) -> None:
         if len(_hits) > 10_000:  # bellek şişmesin
             for k in [k for k, v in _hits.items() if not v or now - v[-1] > 60]:
                 del _hits[k]
+
+
+_daily: dict[str, int] = {}
+_daily_day = ""
+
+
+def _take_daily(key: str, limit: int) -> None:
+    """Gün boyunca (UTC) en fazla `limit` istek; gün değişince sayaçlar sıfırlanır."""
+    global _daily_day
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    with _hits_lock:
+        if today != _daily_day:
+            _daily.clear()
+            _daily_day = today
+        n = _daily.get(key, 0)
+        if n >= limit:
+            raise HTTPException(status_code=429, detail="Günlük soru sınırına ulaşıldı. Yarın tekrar deneyin.")
+        if len(_daily) < 50_000 or key in _daily:
+            _daily[key] = n + 1
 
 
 @app.exception_handler(RequestValidationError)
