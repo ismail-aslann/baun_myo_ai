@@ -106,12 +106,12 @@
       goal.R = Math.min(w, h) * (mobile ? 0.18 : 0.15);
       goal.cx = w - goal.R * (mobile ? 0.35 : 0.5);
       goal.cy = goal.R * (mobile ? 0.5 : 0.65);
-      goal.a = mobile ? 0.2 : 0.3;
+      goal.a = mobile ? 0.12 : 0.3;
     } else {
       goal.R = Math.min(w - left, h) * (mobile ? 0.33 : 0.29);
       goal.cx = mobile ? w / 2 : left + (w - left) / 2;
       goal.cy = h * (mobile ? 0.3 : 0.45);
-      goal.a = 1;
+      goal.a = mobile ? 0.55 : 1; // telefonda yazılar arka plandan ayrışsın
     }
   }
   function resize() {

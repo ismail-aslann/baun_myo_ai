@@ -810,9 +810,13 @@
     els.dataStatus.title = knowledgeDate
       ? `Okul bilgileri resmî siteden en son ${knowledgeDate} tarihinde kontrol edildi.`
       : 'Okul bilgilerinin son kontrol tarihi bilinmiyor.';
-    els.eyebrow.textContent = knowledgeDate
-      ? `Okulun resmî sitesinden derlendi · son kontrol ${knowledgeDate}`
-      : 'Okulun resmî sitesinden derlenen bilgilerle';
+    els.eyebrow.textContent = knowledgeDate ? 'Okulun resmî sitesinden derlendi' : 'Okulun resmî sitesinden derlenen bilgilerle';
+    if (knowledgeDate) {
+      const d = document.createElement('span');
+      d.className = 'eb-date';
+      d.textContent = ` · son kontrol ${knowledgeDate}`;
+      els.eyebrow.appendChild(d);
+    }
   }
   window.addEventListener('online', checkHealth);
   window.addEventListener('offline', () => {
